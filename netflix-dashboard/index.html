@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix Data Set</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ══════════════════════════ TOP NAV ══════════════════════════ -->
+  <nav class="topnav">
+
+    <div class="nav-brand">
+      <span class="nav-logo">NETFLIX<em> DATA SET</em></span>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-view="indicadores">
+        <i data-feather="activity"></i> Indicadores
+      </button>
+      <button class="nav-tab" data-view="graficas">
+        <i data-feather="pie-chart"></i> Graficas
+      </button>
+      <button class="nav-tab" data-view="buscar">
+        <i data-feather="search"></i> Buscar
+      </button>
+    </div>
+
+    <div class="nav-end"></div>
+
+  </nav>
+
+  <!-- ══════════════════════════ MAIN ══════════════════════════ -->
+  <main class="main-content">
+
+    <!-- ───────────── INDICADORES ───────────── -->
+    <div class="view active" id="view-indicadores">
+
+      <div class="section-header">
+        <h2>Indicadores</h2>
+        <div class="section-rule"></div>
+        <span class="section-sub">Netflix User Behavior Dataset</span>
+      </div>
+
+      <div class="stat-grid" id="stat-grid"></div>
+
+    </div><!-- /view-indicadores -->
+
+
+    <!-- ───────────── GRAFICAS ───────────── -->
+    <div class="view" id="view-graficas">
+
+      <div class="section-header">
+        <h2>Graficas</h2>
+        <div class="section-rule"></div>
+        <span class="section-sub">Visualizacion de datos agregados</span>
+      </div>
+
+      <div class="chart-selector-bar">
+        <select class="f-select" id="chart-select">
+          <option value="">— Seleccionar grafico —</option>
+          <option value="subscription">Tipos de Suscripcion</option>
+          <option value="country">Top 15 Paises</option>
+          <option value="genre">Generos Favoritos</option>
+          <option value="device">Dispositivos Primarios</option>
+        </select>
+      </div>
+
+      <div class="chart-card" id="chart-panel">
+        <div id="chart-panel-inner">
+          <div class="empty-state">
+            <i data-feather="pie-chart"></i>
+            <span>Selecciona un grafico</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /view-graficas -->
+
+
+    <!-- ───────────── BUSCAR ───────────── -->
+    <div class="view" id="view-buscar">
+
+      <div class="section-header">
+        <h2>User Explorer</h2>
+        <div class="section-rule"></div>
+        <span class="section-sub">Firestore — netflix_users</span>
+      </div>
+
+      <!-- Search panel -->
+      <div class="search-panel">
+        <div class="search-row">
+
+          <!-- Buscar por ID -->
+          <div class="field-group wide">
+            <span class="field-label">Buscar por User ID</span>
+            <input type="text" id="search-id" class="f-input" placeholder="ej. U100000" autocomplete="off" />
+          </div>
+          <button class="action-btn btn-primary" id="btn-search-id">
+            <i data-feather="user"></i> Buscar
+          </button>
+
+          <span class="search-divider">o</span>
+
+          <!-- Filtrar por campo -->
+          <div class="field-group">
+            <span class="field-label">Campo</span>
+            <select id="sf-field" class="f-select">
+              <option value="">-- Seleccionar campo --</option>
+              <option value="country">Pais</option>
+              <option value="subscription_type">Tipo Suscripcion</option>
+              <option value="primary_device">Dispositivo</option>
+              <option value="favorite_genre">Genero Favorito</option>
+              <option value="gender">Genero</option>
+              <option value="churned">Churned</option>
+              <option value="payment_method">Metodo de Pago</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Valor</span>
+            <input  type="text" id="sf-value"        class="f-input"  placeholder="Ingresa valor" autocomplete="off" />
+            <select              id="sf-value-select" class="f-select" style="display:none;"></select>
+          </div>
+
+          <button class="action-btn btn-primary" id="btn-search-field">
+            <i data-feather="filter"></i> Filtrar
+          </button>
+
+          <span class="search-divider">o</span>
+
+          <button class="action-btn btn-ghost" id="btn-list-all">
+            <i data-feather="list"></i> Listar Todos
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Results table -->
+      <div class="table-card">
+
+        <div class="table-topbar">
+          <span class="table-top-label">Resultados</span>
+          <span class="table-count-label" id="table-meta">—</span>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead id="t-head"></thead>
+            <tbody id="t-body">
+              <tr><td colspan="9">
+                <div class="empty-state">
+                  <i data-feather="search"></i>
+                  <span>Busca un usuario o carga el listado completo</span>
+                </div>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination-bar">
+          <span class="page-label" id="page-lbl"></span>
+          <div class="page-btns">
+            <button class="pg-btn" id="btn-prev" disabled>
+              <i data-feather="chevron-left"></i> Anterior
+            </button>
+            <button class="pg-btn" id="btn-next" disabled>
+              Siguiente <i data-feather="chevron-right"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div><!-- /view-buscar -->
+
+  </main>
+
+  <!-- ══════════════════════════ FOOTER ══════════════════════════ -->
+  <footer class="app-footer">
+    <p>Desarrollado por <strong>Néstor Vélez Vargas</strong> y <strong>Juan Zamorano Zapata</strong> para la asignatura de <em>Contenerización de Aplicaciones</em> — Politécnico Grancolombiano</p>
+  </footer>
+
+</div><!-- /app-shell -->
+
+
+<!-- ══════════════════════════ USER MODAL ══════════════════════════ -->
+<div class="modal-backdrop" id="user-modal">
+  <div class="modal-box">
+
+    <div class="modal-head">
+      <div>
+        <div class="modal-title-text">Perfil de Usuario</div>
+        <div class="modal-uid" id="m-uid"></div>
+      </div>
+      <button class="modal-x" id="m-close">
+        <i data-feather="x"></i>
+      </button>
+    </div>
+
+    <div class="modal-body" id="m-body"></div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════ TOASTS ══════════════════════════ -->
+<div class="toast-stack" id="toast-stack"></div>
+
+<script src="app1.js"></script>
+</body>
+</html>

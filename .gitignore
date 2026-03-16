@@ -1,0 +1,48 @@
+# ──────────────────────────────────────────────
+#  .gitignore — Netflix Projects
+# ──────────────────────────────────────────────
+
+# Credenciales y secretos
+**/firebase_credentials.json
+**/*.env
+**/.env*
+**/credentials.json
+**/serviceAccountKey.json
+
+# Python
+**/__pycache__/
+**/*.py[cod]
+**/*.pyo
+**/*.pyd
+**/.Python
+**/env/
+**/venv/
+**/.venv/
+**/*.egg-info/
+**/dist/
+**/build/
+**/.pytest_cache/
+
+# Node / npm 
+**/node_modules/
+**/npm-debug.log*
+**/yarn-error.log*
+
+# Docker
+**/.dockerignore
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+**/*.swp
+**/*.swo
+
+# AWS / Terraform
+**/.terraform/
+**/terraform.tfstate*
+**/*.tfvars
